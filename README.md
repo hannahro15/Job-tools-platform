@@ -9,13 +9,13 @@ A job-related platform with a variety of tools to help with job hunting, startin
 - ✅ **Authentication** – secure sign up and log in so each user's applications, notes, and data stay private
 - ✅ **Application Tracker** – add your job applications, see them in a table (newest first), edit them (the form opens with the current details), and delete them (with a confirmation step). Each user only sees their own applications
 - ✅ **Notes** – write notes such as recruiter calls, interview thoughts or technical notes, each with a category. You can add, view (newest first), edit and delete them
+- ✅ **Interview Question Guide** – common interview questions by type, with tips and the STAR method
 - ✅ **404 and error pages** – friendly pages for missing URLs and unexpected errors, with a way back home
 
 ## Planned Features
 
 - **Application Tracker improvements** – filter by status, an Assessment status for tests and assessment centres, and changing status straight from the table
 - **Job Boards and Communities** – a curated list of job boards and jobseeker communities, including inclusive and neurodiversity-friendly ones
-- **Interview Question Guide** – common interview questions by type, with tips and the STAR method
 - **Neurodivergent Support** – resources on disclosure, interview adjustments and workplace accommodations, plus adjustment request templates
 - **Dashboard** – simple stats on your job search: applications by status, applications per week, and response rate
 
