@@ -5,6 +5,7 @@ import { db } from "@/lib/db";
 import { applications, applicationStatusEnum } from "@/lib/db/schema";
 import { revalidatePath } from "next/cache";
 import { eq, and } from "drizzle-orm";
+import { validateApplication } from "@/lib/validation";
 
 export async function addApplication(formData: FormData) {
   const { userId } = await auth();
@@ -20,6 +21,18 @@ export async function addApplication(formData: FormData) {
   const status = formData.get(
     "status",
   ) as (typeof applicationStatusEnum.enumValues)[number];
+
+  // Check the form data on the server, since the browser's required can be bypassed
+  const validationError = validateApplication({
+    company,
+    role,
+    location,
+    date_applied: formData.get("date_applied") as string,
+    status,
+  });
+  if (validationError) {
+    throw new Error(validationError);
+  }
 
   await db.insert(applications).values({
     user_id: userId,
@@ -63,6 +76,18 @@ export async function editApplication(formData: FormData) {
   const status = formData.get(
     "status",
   ) as (typeof applicationStatusEnum.enumValues)[number];
+
+  // Check the form data on the server, since the browser's required can be bypassed
+  const validationError = validateApplication({
+    company,
+    role,
+    location,
+    date_applied: formData.get("date_applied") as string,
+    status,
+  });
+  if (validationError) {
+    throw new Error(validationError);
+  }
 
   await db
     .update(applications)
