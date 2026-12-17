@@ -5,7 +5,7 @@ import { db } from "@/lib/db";
 import { applications, applicationStatusEnum } from "@/lib/db/schema";
 import { revalidatePath } from "next/cache";
 import { eq, and } from "drizzle-orm";
-import { validateApplication } from "@/lib/validation";
+import { validateApplication, isValidId } from "@/lib/validation";
 
 export async function addApplication(formData: FormData) {
   const { userId } = await auth();
@@ -53,11 +53,18 @@ export async function deleteApplication(formData: FormData) {
   }
 
   const applicationId = Number(formData.get("id"));
-  await db
+  if (!isValidId(formData.get("id") as string)) {
+    throw new Error("Invalid application ID");
+  }
+  const deletedApplication = await db
     .delete(applications)
     .where(
       and(eq(applications.id, applicationId), eq(applications.user_id, userId)),
-    );
+    )
+    .returning();
+  if (deletedApplication.length === 0) {
+    throw new Error("Application not found or not authorized");
+  }
   revalidatePath("/applications");
 }
 
@@ -69,6 +76,9 @@ export async function editApplication(formData: FormData) {
   }
 
   const applicationId = Number(formData.get("id"));
+  if (!isValidId(formData.get("id") as string)) {
+    throw new Error("Invalid application ID");
+  }
   const company = formData.get("company") as string;
   const role = formData.get("role") as string;
   const dateApplied = new Date(formData.get("date_applied") as string);
@@ -89,7 +99,7 @@ export async function editApplication(formData: FormData) {
     throw new Error(validationError);
   }
 
-  await db
+  const updatedApplication = await db
     .update(applications)
     .set({
       company: company,
@@ -100,6 +110,10 @@ export async function editApplication(formData: FormData) {
     })
     .where(
       and(eq(applications.id, applicationId), eq(applications.user_id, userId)),
-    );
+    )
+    .returning();
+  if (updatedApplication.length === 0) {
+    throw new Error("Application not found or not authorized");
+  }
   revalidatePath("/applications");
 }

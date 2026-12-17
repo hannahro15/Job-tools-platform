@@ -48,3 +48,9 @@ export function validateApplication({
     return "Please choose a status from the dropdown";
   return undefined;
 }
+
+// Validate if the given ID is a positive integer.
+// An empty id becomes 0 and a non-numeric one becomes NaN, which Postgres rejects.
+export function isValidId(id: string): boolean {
+  return Number.isInteger(Number(id)) && Number(id) > 0;
+}
