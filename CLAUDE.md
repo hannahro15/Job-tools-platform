@@ -25,7 +25,7 @@ A portfolio project: job-search tools for jobseekers, with a focus on neurodiver
 - `npx tsc --noEmit` to type check (ignore errors in `.next/`; they're stale generated files, so restart the dev server)
 - `npx drizzle-kit generate` after changing `lib/db/schema.ts`, then `npx drizzle-kit migrate`
 - `npx drizzle-kit studio` to browse the database
-- `npx vitest run` to run the tests once. `npm test` stays in watch mode and never exits, so don't use it from an agent. Test files go in `__tests__/<name>.test.ts`, one per source file
+- `npx vitest run` to run the tests once. `npm test` stays in watch mode and never exits, so don't use it from an agent. Test files go in `__tests__/`, one file per feature (e.g. `__tests__/applications.test.ts`), with one `describe` per function
 - Env vars live in `.env` (not `.env.local`, because drizzle-kit only reads `.env`)
 
 ## Structure
