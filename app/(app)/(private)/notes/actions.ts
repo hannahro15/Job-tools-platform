@@ -5,7 +5,7 @@ import { and, eq } from "drizzle-orm";
 import { db } from "@/lib/db";
 import { revalidatePath } from "next/cache";
 import { auth } from "@clerk/nextjs/server";
-import { isValidId } from "@/lib/validation";
+import { isValidId, validateNote } from "@/lib/validation";
 
 export async function addNote(formData: FormData) {
   const { userId } = await auth();
@@ -17,10 +17,14 @@ export async function addNote(formData: FormData) {
   ) as (typeof noteCategoryEnum.enumValues)[number];
   const content = formData.get("content") as string;
 
+  // Validate note data before inserting into the database
+  const error = validateNote(title, content, category);
+  if (error) throw new Error(error);
+
   await db.insert(notes).values({
     user_id: userId,
     title,
-    category: category || "general",
+    category: category,
     content,
   });
 
@@ -60,11 +64,14 @@ export async function editNote(formData: FormData) {
   ) as (typeof noteCategoryEnum.enumValues)[number];
   const content = formData.get("content") as string;
 
+  // Validate note data before updating the database
+  const error = validateNote(title, content, category);
+  if (error) throw new Error(error);
   const updatedNote = await db
     .update(notes)
     .set({
       title,
-      category: category || "general",
+      category: category,
       content,
     })
     .where(and(eq(notes.id, noteId), eq(notes.user_id, userId)))

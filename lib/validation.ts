@@ -1,4 +1,4 @@
-import { applicationStatusEnum } from "@/lib/db/schema";
+import { applicationStatusEnum, noteCategoryEnum } from "@/lib/db/schema";
 
 // Validate application data on server
 export function validateApplication({
@@ -53,4 +53,28 @@ export function validateApplication({
 // An empty id becomes 0 and a non-numeric one becomes NaN, which Postgres rejects.
 export function isValidId(id: string): boolean {
   return Number.isInteger(Number(id)) && Number(id) > 0;
+}
+
+//Validate note data on the server
+export function validateNote(
+  title: string,
+  content: string,
+  category: string,
+): string | undefined {
+  if (
+    !title ||
+    typeof title !== "string" ||
+    title.trim() === "" ||
+    title.length > 255
+  )
+    return "Please enter a title. Make sure it is 255 characters or fewer";
+  if (!content || typeof content !== "string" || content.trim() === "")
+    return "Please enter content.";
+  if (
+    !noteCategoryEnum.enumValues.includes(
+      category as (typeof noteCategoryEnum.enumValues)[number],
+    )
+  )
+    return "Please choose a category from the dropdown";
+  return undefined;
 }
