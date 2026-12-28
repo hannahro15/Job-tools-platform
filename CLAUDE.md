@@ -1,5 +1,3 @@
-@AGENTS.md
-
 # Job Tools Platform
 
 A portfolio project: job-search tools for jobseekers, with a focus on neurodivergent users. Live demo on Vercel. Work is tracked in GitHub issues on the "Job Tools Platform" project board.
@@ -14,7 +12,7 @@ A portfolio project: job-search tools for jobseekers, with a focus on neurodiver
 
 ## Stack
 
-- Next.js 16 (App Router), React 19, TypeScript
+- Next.js 16 (App Router), React 19, TypeScript. Next.js 16 has breaking changes: read the relevant guide in `node_modules/next/dist/docs/` before writing code
 - Clerk for auth, Neon Postgres, Drizzle ORM
 - Tailwind CSS v4, shadcn/ui on **Base UI** (not Radix), lucide-react icons
 - Prettier for formatting (`.prettierrc` uses defaults)
