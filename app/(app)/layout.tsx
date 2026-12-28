@@ -10,10 +10,13 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <SidebarProvider>
       <AppSidebar />
-      <SidebarInset>
+      {/* Let the pages shrink next to sidebar */}
+      <SidebarInset className="min-w-0">
         <DemoBanner />
         <SidebarTrigger />
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">{children}</div>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+          {children}
+        </div>
       </SidebarInset>
     </SidebarProvider>
   );
