@@ -1,4 +1,4 @@
-import { Show } from "@clerk/nextjs";
+import { Show, SignUpButton } from "@clerk/nextjs";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 
@@ -8,7 +8,13 @@ export default function Home() {
       <h1 className="text-center text-2xl font-bold py-4">
         Welcome to the Job Tools Platform!!
       </h1>
-
+      <Show when="signed-out">
+        <SignUpButton>
+          <Button className="flex-1 border-2 border-gray-300" variant="outline">
+            Create a free account to get started.
+          </Button>
+        </SignUpButton>
+      </Show>
       <Show when="signed-in">
         <Button nativeButton={false} render={<Link href="/applications" />}>
           Go to Applications

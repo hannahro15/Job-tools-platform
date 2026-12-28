@@ -14,7 +14,7 @@ export default async function PrivateLayout({
       <div>
         <h1 className="text-2xl font-bold py-4">Sign in to continue</h1>
         <p className="pb-4">Sign in to see your applications and notes.</p>
-        <div className="flex gap-2 text-center">
+        <div className="flex gap-2">
           <SignInButton>
             <Button
               className="flex-1 border-2 border-gray-300"
