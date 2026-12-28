@@ -67,7 +67,7 @@ export function AppSidebar() {
         <Show when="signed-out">
           <SignInButton>
             <Button className="w-full" variant="secondary">
-              Sign in
+              Sign in or create an account
             </Button>
           </SignInButton>
         </Show>

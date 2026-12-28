@@ -13,7 +13,7 @@ export default function Home() {
           <Button variant="outline">Sign in</Button>
         </SignInButton>
         <SignUpButton>
-          <Button>Sign up</Button>
+          <Button variant="outline">Create a free account</Button>
         </SignUpButton>
       </Show>
       <Show when="signed-in">
