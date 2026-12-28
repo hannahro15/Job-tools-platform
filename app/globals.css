@@ -75,7 +75,7 @@
   --chart-4: oklch(0.371 0 0);
   --chart-5: oklch(0.269 0 0);
   --radius: 0.625rem;
-  --sidebar: oklch(0.985 0 0);
+  --sidebar: var(--color-sky-900);
   --sidebar-foreground: oklch(0.145 0 0);
   --sidebar-primary: oklch(0.205 0 0);
   --sidebar-primary-foreground: oklch(0.985 0 0);
@@ -93,7 +93,6 @@
   --ring: #2458a6;
   --border: #cbd4df;
   --input: #6f7a89;
-  --sidebar: #262b35;
   --sidebar-foreground: #dde2ea;
   --sidebar-accent: #b5d3fb;
   --sidebar-ring: #b5d3fb;

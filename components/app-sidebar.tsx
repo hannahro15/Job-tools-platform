@@ -40,11 +40,11 @@ const items = [
 
 export function AppSidebar() {
   return (
-    <Sidebar className="b--primary">
-      <SidebarHeader className="text-white bg-sky-900 text-xl font-bold">
+    <Sidebar>
+      <SidebarHeader className="text-white text-xl font-bold">
         <Link href="/">Job Tools Platform</Link>
       </SidebarHeader>
-      <SidebarContent className="text-white bg-sky-900 font-semibold">
+      <SidebarContent className="text-white font-semibold">
         <SidebarGroup>
           <SidebarGroupContent>
             {/* Screen reader users can jump straight to site links */}
@@ -63,10 +63,12 @@ export function AppSidebar() {
           </SidebarGroupContent>
         </SidebarGroup>
       </SidebarContent>
-      <SidebarFooter className="text-white bg-sky-900 font-bold">
+      <SidebarFooter className="text-white font-bold">
         <Show when="signed-out">
           <SignInButton>
-            <Button className="w-full">Sign in</Button>
+            <Button className="w-full" variant="secondary">
+              Sign in
+            </Button>
           </SignInButton>
         </Show>
         <Show when="signed-in">
