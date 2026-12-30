@@ -21,7 +21,7 @@ A job-related platform with a variety of tools to help with job hunting, startin
 
 ## Wireframes
 
-Wireframes of every page, made with Claude Code's design tool to plan the layout. They show layout and content only: the finished app will have more colour and visual detail. No page matches its wireframe fully yet, and the wireframes are subject to change over time.
+Wireframes of every page, made with Claude Code's design tool to plan the layout. They show layout and content only: the finished app will have more colour and visual detail.
 
 <details>
 <summary><strong>Show wireframes</strong></summary>
