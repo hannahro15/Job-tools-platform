@@ -23,9 +23,22 @@ import {
 
 export default function AddApplication() {
   const [open, setOpen] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  async function handleAddApplication(formData: FormData) {
+    const result = await addApplication(formData);
+    if (result?.error) {
+      // Show error in the dialog
+      setError(result.error);
+    } else {
+      setError(null);
+      setOpen(false);
+    }
+  }
 
   function handleOpenChange(isOpen: boolean) {
     setOpen(isOpen);
+    setError(null);
   }
 
   return (
@@ -38,7 +51,13 @@ export default function AddApplication() {
             Please add job application below.
           </DialogDescription>
         </DialogHeader>
-        <form className="flex flex-col gap-4" action={addApplication}>
+        <form
+          className="flex flex-col gap-4"
+          onSubmit={(e) => {
+            e.preventDefault();
+            handleAddApplication(new FormData(e.currentTarget));
+          }}
+        >
           <div className="flex flex-col gap-1">
             <Label htmlFor="date_applied">Date Applied: </Label>
             <Input type="date" name="date_applied" id="date_applied" required />
@@ -78,6 +97,11 @@ export default function AddApplication() {
               </SelectContent>
             </Select>
           </div>
+          {error && (
+            <p className="text-red-700" role="alert">
+              {error}
+            </p>
+          )}
           <Button type="submit">Save</Button>
         </form>
       </DialogContent>

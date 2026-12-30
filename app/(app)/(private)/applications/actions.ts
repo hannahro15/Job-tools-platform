@@ -31,7 +31,7 @@ export async function addApplication(formData: FormData) {
     status,
   });
   if (validationError) {
-    throw new Error(validationError);
+    return { error: validationError };
   }
 
   await db.insert(applications).values({
@@ -96,7 +96,7 @@ export async function editApplication(formData: FormData) {
     status,
   });
   if (validationError) {
-    throw new Error(validationError);
+    return { error: validationError };
   }
 
   const updatedApplication = await db

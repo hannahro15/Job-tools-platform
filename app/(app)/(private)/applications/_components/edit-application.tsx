@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import {
   Dialog,
   DialogContent,
@@ -22,11 +23,37 @@ import {
 } from "@/components/ui/select";
 
 export function EditApplication({ application }: { application: Application }) {
+  const [error, setError] = useState<string | null>(null);
+  const [open, setOpen] = useState(false);
+
+  async function handleEditApplication(
+    event: React.FormEvent<HTMLFormElement>,
+  ) {
+    event.preventDefault();
+    const formData = new FormData(event.currentTarget);
+    const result = await editApplication(formData);
+    if (result?.error) {
+      setError(result.error);
+    } else {
+      setError(null);
+      setOpen(false);
+    }
+  }
+
+  function handleOpenChange(isOpen: boolean) {
+    setOpen(isOpen);
+    setError(null);
+  }
+
   return (
-    <Dialog>
-      <DialogTrigger render={<Button variant="outline" size="sm" />}>
-        Edit
-      </DialogTrigger>
+    <Dialog open={open} onOpenChange={handleOpenChange}>
+      <DialogTrigger
+        render={
+          <Button variant="outline" size="sm">
+            Edit
+          </Button>
+        }
+      ></DialogTrigger>
       <DialogContent>
         <DialogHeader>
           <DialogTitle>Edit Application</DialogTitle>
@@ -34,7 +61,7 @@ export function EditApplication({ application }: { application: Application }) {
             Update the details of your job application.
           </DialogDescription>
         </DialogHeader>
-        <form className="flex flex-col gap-4" action={editApplication}>
+        <form className="flex flex-col gap-4" onSubmit={handleEditApplication}>
           <input type="hidden" name="id" value={application.id} />
           <div className="flex flex-col gap-1">
             <Label htmlFor="date_applied">Date Applied: </Label>
@@ -98,6 +125,11 @@ export function EditApplication({ application }: { application: Application }) {
               </SelectContent>
             </Select>
           </div>
+          {error && (
+            <p className="text-red-700" role="alert">
+              {error}
+            </p>
+          )}
           <Button type="submit">Save</Button>
         </form>
       </DialogContent>
